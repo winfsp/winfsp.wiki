@@ -2,7 +2,7 @@
 
 WinFsp enables the creation of user mode file systems that behave similar to NTFS or FAT. Generic Windows applications that access files on a WinFsp file system cannot and should not be able to determine that it is not a native Windows file system. However specialized applications that access NTFS or FAT specific extensions (such as Defrag) will not work properly on WinFsp file systems.
 
-== Compatibility List
+== Supported features
 
 WinFsp supports the following NTFS features:
 
@@ -18,7 +18,7 @@ WinFsp supports the following NTFS features:
 - Open, create, close, delete, query named streams.
 - Reparse points with special support for symbolic links.
 
-== Incompatibility List
+== Unsupported features
 
 WinFsp does not support the following NTFS features:
 
@@ -35,7 +35,7 @@ WinFsp does not support the following NTFS features:
 - The Change Journal.
 - Defragmentation support.
 
-== WinFsp Incompatibilities
+== Incompatibilities
 
 This section lists incompatibilites with NTFS in those features that they both support:
 
