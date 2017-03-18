@@ -7,7 +7,7 @@ Developing file systems is a challenging proposition. Developing file systems fo
 The documentation available here discusses various aspects of WinFsp:
 
 Programming::
-- The link:WinFsp-Tutorial.asciidoc[Tutorial] describes how to create a simple, but complete file system in C/C++.
+- The link:WinFsp-Tutorial[Tutorial] describes how to create a simple, but complete file system in C/C++.
 - The link:winfsp.h.asciidoc[API Reference] describes the native WinFsp API. This external link:http://www.secfs.net/winfsp/apiref/[link] may be easier to browse for some people.
 - There is also a FUSE compatibility layer for native Windows and Cygwin. See fuse.h in the source repository.
 
