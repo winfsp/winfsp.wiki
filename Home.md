@@ -1,3 +1,3 @@
 # WinFsp - Windows File System Proxy
 
-![WinFsp Icon](WinFsp-Icon.png)
+[[WinFsp-Icon.png]]
