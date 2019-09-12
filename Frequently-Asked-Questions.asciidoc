@@ -70,3 +70,10 @@ WinFsp-FUSE does not have the ability to support multiple file systems from with
     This is supported as of WinFsp 2018.2 B2.
 +
 The core WinFsp layer always supported multiple file systems in the same process either simultaneously or one after another. However this was not the case with WinFsp-FUSE (i.e. the FUSE layer of WinFsp) prior to version 2018.2 B2. This limitation has been rectified as of WinFsp 2018.2 B2.
+
+
+I have problems getting permissions to work properly in a WinFsp-FUSE file system. Can you help?::
+
+    The WinFsp-FUSE layer includes a built-in command line option that can help: `-o uid=-1`. This instructs instructs the WinFsp-FUSE layer to present all file system files as if they are owned by the user who launched the file system.
++
+Alternatives include `-o uid=-1,gid=-1`, which makes files owned by the user/group that launched the file system and `-o uid=-1,gid=11`, which makes files owned by the user that launched the file system and the group "Authenticated Users". (The `fsptool` utility in the `bin` subdirectory of the WinFsp installation directory can be used to convert Windows accounts/SID's to UID's and vice versa.)
