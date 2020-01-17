@@ -57,7 +57,7 @@ The `<winfsp/fsext.h>` header file includes definitions for the following import
 
 === Provider I/O
 
-When the FSD receives a file system IRP it is often able to handle and complete it without help from an external user mode or kernel mode file system. However in most case the IRP has to be seen and acted upon by an external file system. For this reason the FSD preprocesses the IRP and places it in an I/O queue in the form of a "request". At a later time the external file system retrieves the request, processes it and sends back a "response". The FSD uses the response to locate the original IRP, perform any necessary postprocessing and finally complete the IRP.
+When the FSD receives a file system IRP it is often able to handle and complete it without help from an external user mode or kernel mode file system. However in most cases the IRP has to be seen and acted upon by an external file system. For this reason the FSD preprocesses the IRP and places it in an I/O queue in the form of a "request". At a later time the external file system retrieves the request, processes it and sends back a "response". The FSD uses the response to locate the original IRP, perform any necessary postprocessing and finally complete the IRP.
 
 Providers typically use the `FspFsextProviderTransact` DDI to receive requests and send back responses. Requests are of type `FSP_FSCTL_TRANSACT_REQ` and responses are of type `FSP_FSCTL_TRANSACT_RSP`. Requests have a `Kind` field which describes what kind of file system operation is being requested. The following request kinds are currently defined in `<winfsp/fsctl.h>`:
 
@@ -114,4 +114,4 @@ Providers are loaded on demand by the FSD during volume creation. This process w
 ** Call the Provider's `DeviceExpirationRoutine` once a second as part of the FSD's expiration process.
 * Eventually the volume device object will be torn down (e.g. because the corresponding `HANDLE` is closed). In this case the FSD will call the Provider's `DeviceFini` callback.
 
-Finally note that once loaded a Provider driver cannot be unloaded without a reboot.
+Finally note that once loaded a Provider driver cannot be unloaded (without a reboot).
